@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>의사랑 EMR - 국내 1위 전자차트 | 유비케어</title>
+  <meta name="description" content="1993년부터 대한민국 의료를 함께한 국내 1위 EMR 의사랑. EMR 시장 점유율 46%, 17,700+ 병의원 사용 중.">
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a2340;
+      background: #fff;
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; }
+
+    /* ===== CSS Variables ===== */
+    :root {
+      --blue-primary: #005BAC;
+      --blue-dark: #003D7A;
+      --blue-light: #E8F1FB;
+      --blue-accent: #0080E0;
+      --teal: #00A99D;
+      --text-dark: #1a2340;
+      --text-mid: #4a5568;
+      --text-light: #718096;
+      --border: #e2e8f0;
+      --white: #ffffff;
+      --gradient: linear-gradient(135deg, #003D7A 0%, #005BAC 50%, #0080E0 100%);
+    }
+
+    /* ===== Navbar ===== */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(0, 91, 172, 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      transition: all 0.3s ease;
+    }
+    #navbar.scrolled {
+      background: rgba(0, 61, 122, 0.98);
+      box-shadow: 0 2px 20px rgba(0,0,50,0.2);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .nav-logo .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: #fff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: #fff;
+      color: var(--blue-primary) !important;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-weight: 700 !important;
+      font-size: 0.875rem !important;
+      transition: all 0.2s !important;
+    }
+    .nav-cta:hover {
+      background: var(--blue-light) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* ===== Hero ===== */
+    #hero {
+      min-height: 100vh;
+      background: var(--gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 30% 60%, rgba(0,169,157,0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+    }
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+    .hero-eyebrow {
+      color: rgba(255,255,255,0.7);
+      font-size: 1rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+      letter-spacing: -0.02em;
+    }
+    .hero-title span {
+      color: #7dd3fc;
+    }
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      color: rgba(255,255,255,0.8);
+      margin-bottom: 48px;
+      line-height: 1.7;
+    }
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #fff;
+      color: var(--blue-dark);
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.2);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      padding: 16px 36px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 2px solid rgba(255,255,255,0.6);
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #fff;
+      transform: translateY(-3px);
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin-top: 72px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat-num {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #fff;
+      line-height: 1;
+    }
+    .hero-stat-num span {
+      font-size: 1.2rem;
+      color: #7dd3fc;
+    }
+    .hero-stat-label {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.65);
+      margin-top: 6px;
+    }
+
+    /* ===== Sections Common ===== */
+    section { padding: 100px 24px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-primary);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--text-mid);
+      max-width: 580px;
+      line-height: 1.75;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== About Section ===== */
+    #about { background: #fff; }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-text .section-desc { max-width: 100%; }
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .about-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue-light);
+      color: var(--blue-dark);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .about-badge svg { flex-shrink: 0; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .stat-card {
+      background: var(--gradient);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: -20px; right: -20px;
+      width: 80px; height: 80px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 50%;
+    }
+    .stat-card-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+    .stat-card-num small {
+      font-size: 1.1rem;
+      opacity: 0.8;
+    }
+    .stat-card-label {
+      font-size: 0.85rem;
+      opacity: 0.8;
+      line-height: 1.4;
+    }
+    .stat-card.teal { background: linear-gradient(135deg, #00897B, #00A99D); }
+    .stat-card.navy { background: linear-gradient(135deg, #1a2340, #2d3a6b); }
+
+    /* ===== Features Section ===== */
+    #features { background: #f7f9fc; }
+    .features-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .features-header .section-desc { margin: 0 auto; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid var(--border);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .feature-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 20px;
+      border: 2px solid transparent;
+      background: linear-gradient(135deg, var(--blue-primary), var(--teal)) border-box;
+      -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+      mask-composite: exclude;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(0, 91, 172, 0.12);
+    }
+    .feature-card:hover::after { opacity: 1; }
+    .feature-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      background: var(--blue-light);
+    }
+    .feature-card:nth-child(2) .feature-icon { background: #e8f5e9; }
+    .feature-card:nth-child(3) .feature-icon { background: #fff3e0; }
+    .feature-card:nth-child(4) .feature-icon { background: #fce4ec; }
+    .feature-card:nth-child(5) .feature-icon { background: #e8eaf6; }
+    .feature-card:nth-child(6) .feature-icon { background: #e0f7fa; }
+    .feature-card:nth-child(7) .feature-icon { background: #f3e5f5; }
+    .feature-card:nth-child(8) .feature-icon { background: #e8f5e9; }
+    .feature-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.65;
+    }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 16px;
+      background: var(--blue-light);
+      color: var(--blue-primary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 10px;
+    }
+
+    /* ===== Company Section ===== */
+    #company {
+      background: var(--gradient);
+      color: #fff;
+    }
+    .company-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .company-text .section-eyebrow { color: #7dd3fc; }
+    .company-text .section-title { color: #fff; }
+    .company-text .section-desc { color: rgba(255,255,255,0.8); max-width: 100%; }
+    .company-list {
+      list-style: none;
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .company-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      color: rgba(255,255,255,0.85);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+    .company-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.4);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='white'%3E%3Cpath fill-rule='evenodd' d='M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z' clip-rule='evenodd' /%3E%3C/svg%3E");
+      background-size: 12px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+    .company-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .company-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .company-card-icon { font-size: 2rem; margin-bottom: 12px; }
+    .company-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+    .company-card-desc {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.5;
+    }
+
+    /* ===== Contact Section ===== */
+    #contact { background: #fff; }
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact-info { }
+    .contact-info .section-desc { max-width: 100%; margin-bottom: 36px; }
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px;
+      background: var(--blue-light);
+      border-radius: 14px;
+    }
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text h4 {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 4px;
+    }
+    .contact-item-text p {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+    .contact-item-text a {
+      color: var(--blue-primary);
+      font-weight: 600;
+    }
+    .contact-item-text a:hover { text-decoration: underline; }
+    .contact-form {
+      background: #f7f9fc;
+      border-radius: 24px;
+      padding: 40px;
+    }
+    .contact-form h3 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+    .contact-form p {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      margin-bottom: 28px;
+    }
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--text-dark);
+      background: #fff;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-primary);
+      box-shadow: 0 0 0 3px rgba(0, 91, 172, 0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: all 0.3s;
+      font-family: inherit;
+    }
+    .btn-submit:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 91, 172, 0.35);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: #0d1b35;
+      color: rgba(255,255,255,0.6);
+      padding: 60px 24px 32px;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-brand .logo-text {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-size: 0.875rem;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+    .footer-links h4 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+    }
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links ul li a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-links ul li a:hover { color: #fff; }
+    .footer-bottom {
+      padding-top: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 0.8rem; }
+    .footer-bottom .links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-bottom .links a {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+    }
+    .footer-bottom .links a:hover { color: #fff; }
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .social-link {
+      width: 36px;
+      height: 36px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    .social-link:hover { background: rgba(255,255,255,0.15); }
+
+    /* ===== Scroll Top ===== */
+    #scrollTop {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      background: var(--blue-primary);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0,91,172,0.4);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s;
+      z-index: 999;
+      font-size: 1.1rem;
+    }
+    #scrollTop.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    #scrollTop:hover {
+      background: var(--blue-dark);
+      transform: translateY(-3px);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 900px) {
+      .about-grid, .company-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 48px; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      section { padding: 72px 20px; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--blue-dark);
+        padding: 20px 24px;
+        gap: 16px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+      }
+      .hamburger { display: flex; }
+      .hero-stats { gap: 28px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .contact-form { padding: 28px 20px; }
+      .form-row { grid-template-columns: 1fr; }
+      .company-cards { grid-template-columns: 1fr 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== Navbar ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-icon">💙</div>
+      <div>
+        <div style="font-size:0.7rem;opacity:0.7;font-weight:500;letter-spacing:0.05em;">UBCARE</div>
+        <div>의사랑 EMR</div>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">제품 소개</a></li>
+      <li><a href="#features">주요 기능</a></li>
+      <li><a href="#company">회사 소개</a></li>
+      <li><a href="#contact" class="nav-cta">무료 상담</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== Hero Section ===== -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      EMR 시장 점유율 1위 · 46%
+    </div>
+    <p class="hero-eyebrow">UBCARE 의사랑</p>
+    <h1 class="hero-title">
+      국내 <span>1위</span> EMR<br>
+      의사랑
+    </h1>
+    <p class="hero-sub">
+      1993년부터 대한민국 의료를 함께합니다<br>
+      전국 17,700+ 병의원이 선택한 신뢰의 전자차트
+    </p>
+    <div class="hero-buttons">
+      <a href="#contact" class="btn-primary">무료 상담 신청</a>
+      <a href="#features" class="btn-outline">주요 기능 보기</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">46<span>%</span></div>
+        <div class="hero-stat-label">EMR 시장 점유율</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">17,700<span>+</span></div>
+        <div class="hero-stat-label">도입 병의원</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">31<span>년</span></div>
+        <div class="hero-stat-label">업계 최장 역사</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">1<span>위</span></div>
+        <div class="hero-stat-label">EMR 국가표준 인증</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== About Section ===== -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-in">
+        <p class="section-eyebrow">ABOUT 의사랑</p>
+        <h2 class="section-title">병의원 경영을<br>통합 관리하는<br>스마트 솔루션</h2>
+        <p class="section-desc">
+          의사랑은 단순한 전자차트를 넘어 진료·예약·수납·청구·CRM까지 병의원 운영 전반을 하나의 플랫폼에서 관리할 수 있는 통합 헬스케어 솔루션입니다. 1993년 국내 최초 출시 이후 30년 이상 의료 현장과 함께 발전해왔습니다.
+        </p>
+        <div class="about-badges">
+          <span class="about-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            EMR 국가표준 인증
+          </span>
+          <span class="about-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            개인정보보호 인증
+          </span>
+          <span class="about-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            ISO 27001 보안 인증
+          </span>
+          <span class="about-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            코스닥 상장사
+          </span>
+        </div>
+      </div>
+      <div class="stats-grid fade-in">
+        <div class="stat-card">
+          <div class="stat-card-num">46<small>%</small></div>
+          <div class="stat-card-label">EMR 시장<br>점유율 1위</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-card-num">17,700<small>+</small></div>
+          <div class="stat-card-label">전국 도입<br>병의원 수</div>
+        </div>
+        <div class="stat-card navy">
+          <div class="stat-card-num">1993</div>
+          <div class="stat-card-label">국내 최초<br>EMR 출시</div>
+        </div>
+        <div class="stat-card" style="background: linear-gradient(135deg, #7B1FA2, #9C27B0);">
+          <div class="stat-card-num">38<small>개</small></div>
+          <div class="stat-card-label">전국 법인<br>대리점 네트워크</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Features Section ===== -->
+<section id="features">
+  <div class="container">
+    <div class="features-header fade-in">
+      <p class="section-eyebrow">FEATURES</p>
+      <h2 class="section-title">의사랑의 핵심 기능</h2>
+      <p class="section-desc">진료부터 경영까지, 병의원에 필요한 모든 기능을 하나의 솔루션으로 제공합니다.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card fade-in">
+        <div class="feature-icon">📋</div>
+        <h3 class="feature-title">전자차트 (EMR)</h3>
+        <p class="feature-desc">환자 진료 기록 작성·관리·조회를 빠르고 직관적인 인터페이스로 처리합니다. 처방전 발행, 진단서 작성, 검사 결과 연동까지 원스톱으로 지원합니다.</p>
+        <span class="feature-tag">핵심 기능</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">📅</div>
+        <h3 class="feature-title">환자 예약/상담 관리</h3>
+        <p class="feature-desc">온·오프라인 예약 통합 관리, 자동 예약 확인 문자 발송, 대기 현황 실시간 모니터링으로 원활한 환자 흐름을 만들어드립니다.</p>
+        <span class="feature-tag">운영 효율화</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🏥</div>
+        <h3 class="feature-title">건강검진 기능</h3>
+        <p class="feature-desc">국가건강검진·민간 검진 결과 입력·조회·리포트 생성을 자동화합니다. 검진 결과 이력 관리로 환자 건강 상태 변화를 쉽게 파악할 수 있습니다.</p>
+        <span class="feature-tag">검진 특화</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">📱</div>
+        <h3 class="feature-title">모바일 펜차트</h3>
+        <p class="feature-desc">태블릿·스마트폰에서 직접 진료 기록을 작성하고 관리합니다. 손글씨 입력, 사진 첨부, 음성 메모까지 지원하는 모바일 최적화 인터페이스를 제공합니다.</p>
+        <span class="feature-tag">모바일</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">💳</div>
+        <h3 class="feature-title">수납/보험청구</h3>
+        <p class="feature-desc">건강보험·자동차보험·산재보험 청구를 자동화하고, 청구 오류를 사전에 검증합니다. 수납 현황 분석으로 병원 매출 관리를 체계화합니다.</p>
+        <span class="feature-tag">수익 관리</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🤖</div>
+        <h3 class="feature-title">AI 진료 가이드</h3>
+        <p class="feature-desc">AI 기반 진단 보조 시스템으로 유사 증상 환자 사례, 처방 가이드라인, 의약품 상호작용 경고를 실시간으로 제공합니다.</p>
+        <span class="feature-tag">AI 혁신</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">💬</div>
+        <h3 class="feature-title">CRM (환자 메시지 발송)</h3>
+        <p class="feature-desc">정기 검진 리마인더, 생일 축하 메시지, 예약 확인 알림 등 맞춤형 환자 커뮤니케이션으로 재방문율과 환자 만족도를 높입니다.</p>
+        <span class="feature-tag">마케팅</span>
+      </div>
+      <div class="feature-card fade-in">
+        <div class="feature-icon">🖥️</div>
+        <h3 class="feature-title">키오스크/똑닥 연동</h3>
+        <p class="feature-desc">자동 접수 키오스크 및 똑닥 앱과 완벽 연동하여 대기 시간을 줄이고 직원 업무 부담을 최소화합니다. 비대면 진료 연동도 지원합니다.</p>
+        <span class="feature-tag">스마트 연동</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Company Section ===== -->
+<section id="company">
+  <div class="container">
+    <div class="company-grid">
+      <div class="company-text fade-in">
+        <p class="section-eyebrow">ABOUT UBCARE</p>
+        <h2 class="section-title">헬스케어 ICT의<br>선도 기업, 유비케어</h2>
+        <p class="section-desc">
+          1994년 설립 이래 헬스케어와 ICT의 융합을 통해 국민 건강 증진에 기여해온 코스닥 상장 기업입니다. 의약품 유통 플랫폼 '유비스트'와 EMR 솔루션 '의사랑'을 양대 축으로 대한민국 의료 생태계를 혁신하고 있습니다.
+        </p>
+        <ul class="company-list">
+          <li>1994년 법인 설립, 코스닥 상장 (2002년)</li>
+          <li>의사랑 EMR 국내 최초 출시 (1993년)</li>
+          <li>전국 38개 법인 대리점 서비스 네트워크</li>
+          <li>의약품 유통 플랫폼 '유비스트' 운영</li>
+          <li>헬스케어 빅데이터·AI 연구 투자</li>
+        </ul>
+      </div>
+      <div class="company-cards fade-in">
+        <div class="company-card">
+          <div class="company-card-icon">🏢</div>
+          <div class="company-card-title">1994년 설립</div>
+          <div class="company-card-desc">코스닥 상장<br>헬스케어 ICT 전문기업</div>
+        </div>
+        <div class="company-card">
+          <div class="company-card-icon">🌐</div>
+          <div class="company-card-title">전국 38개</div>
+          <div class="company-card-desc">법인 대리점<br>서비스 네트워크</div>
+        </div>
+        <div class="company-card">
+          <div class="company-card-icon">💊</div>
+          <div class="company-card-title">유비스트</div>
+          <div class="company-card-desc">의약품 유통<br>B2B 플랫폼</div>
+        </div>
+        <div class="company-card">
+          <div class="company-card-icon">🔬</div>
+          <div class="company-card-title">AI·빅데이터</div>
+          <div class="company-card-desc">헬스케어 디지털<br>혁신 R&D</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contact Section ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-wrapper">
+      <div class="contact-info fade-in">
+        <p class="section-eyebrow">CONTACT</p>
+        <h2 class="section-title">전문 상담사가<br>도와드립니다</h2>
+        <p class="section-desc">
+          의사랑 도입 문의, 시연 신청, 기술 지원까지 전담 상담팀이 친절하게 안내해드립니다. 아래 정보로 직접 연락하시거나 문의 양식을 작성해 주세요.
+        </p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon">📞</div>
+            <div class="contact-item-text">
+              <h4>고객센터</h4>
+              <p><a href="tel:1600-0987">1600-0987</a></p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">📍</div>
+            <div class="contact-item-text">
+              <h4>본사 주소</h4>
+              <p>서울특별시 성동구 왕십리로 241</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🌐</div>
+            <div class="contact-item-text">
+              <h4>공식 웹사이트</h4>
+              <p>
+                <a href="https://www.ubcare.co.kr" target="_blank" rel="noopener">ubcare.co.kr</a>
+                &nbsp;·&nbsp;
+                <a href="https://www.ysarang.com" target="_blank" rel="noopener">ysarang.com</a>
+              </p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon">🕐</div>
+            <div class="contact-item-text">
+              <h4>운영 시간</h4>
+              <p>평일 09:00 – 18:00 (공휴일 제외)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form fade-in">
+        <h3>무료 도입 상담 신청</h3>
+        <p>양식을 작성하시면 1영업일 내 연락드립니다.</p>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">담당자 성함 *</label>
+              <input type="text" id="name" placeholder="홍길동" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">연락처 *</label>
+              <input type="tel" id="phone" placeholder="010-0000-0000" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="clinic">병의원명 *</label>
+            <input type="text" id="clinic" placeholder="○○의원" required>
+          </div>
+          <div class="form-group">
+            <label for="dept">진료과목</label>
+            <select id="dept">
+              <option value="">선택하세요</option>
+              <option>내과</option>
+              <option>외과</option>
+              <option>정형외과</option>
+              <option>소아청소년과</option>
+              <option>산부인과</option>
+              <option>피부과</option>
+              <option>이비인후과</option>
+              <option>안과</option>
+              <option>가정의학과</option>
+              <option>신경과</option>
+              <option>기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inquiry">문의 내용</label>
+            <textarea id="inquiry" placeholder="궁금하신 점이나 현재 상황을 자유롭게 적어주세요."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">상담 신청하기 →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-text">유비케어 · 의사랑</div>
+        <p>1993년부터 대한민국 의료를 선도해온 국내 1위 EMR 솔루션. 헬스케어와 ICT의 융합으로 더 건강한 세상을 만들어갑니다.</p>
+        <div class="social-links">
+          <a class="social-link" href="https://www.ubcare.co.kr" target="_blank" rel="noopener" title="공식 홈페이지">🏠</a>
+          <a class="social-link" href="https://www.ysarang.com" target="_blank" rel="noopener" title="의사랑 공식 사이트">💙</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>서비스</h4>
+        <ul>
+          <li><a href="#about">의사랑 소개</a></li>
+          <li><a href="#features">주요 기능</a></li>
+          <li><a href="#contact">도입 문의</a></li>
+          <li><a href="https://www.ysarang.com" target="_blank" rel="noopener">공식 사이트</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>유비케어</h4>
+        <ul>
+          <li><a href="#company">회사 소개</a></li>
+          <li><a href="https://www.ubcare.co.kr" target="_blank" rel="noopener">ubcare.co.kr</a></li>
+          <li><a href="#contact">고객센터</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 유비케어 주식회사. All rights reserved. | 서울특별시 성동구 왕십리로 241</p>
+      <div class="links">
+        <a href="#">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+        <a href="#">사이트맵</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Scroll Top Button -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
+
+<script>
+  // Navbar scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+    document.getElementById('scrollTop').classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const links = document.getElementById('navLinks');
+    links.classList.toggle('open');
+  }
+
+  // Close menu on link click
+  document.querySelectorAll('#navLinks a').forEach(a => {
+    a.addEventListener('click', () => {
+      document.getElementById('navLinks').classList.remove('open');
+    });
+  });
+
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger cards
+        const delay = entry.target.closest('.features-grid') || entry.target.closest('.stats-grid')
+          ? Array.from(entry.target.parentElement.children).indexOf(entry.target) * 80
+          : 0;
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, delay);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Counter animation
+  function animateCounter(el, target, suffix = '') {
+    const duration = 1800;
+    const start = performance.now();
+    const update = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(ease * target).toLocaleString() + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('[data-count]').forEach(el => {
+          const target = parseInt(el.dataset.count);
+          const suffix = el.dataset.suffix || '';
+          animateCounter(el, target, suffix);
+        });
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  document.querySelectorAll('.stats-grid, .hero-stats').forEach(el => counterObserver.observe(el));
+
+  // Form submission
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.btn-submit');
+    btn.textContent = '전송 중...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = '✓ 접수 완료! 1영업일 내 연락드립니다.';
+      btn.style.background = 'linear-gradient(135deg, #00897B, #00A99D)';
+      e.target.reset();
+      setTimeout(() => {
+        btn.textContent = '상담 신청하기 →';
+        btn.style.background = '';
+        btn.disabled = false;
+      }, 4000);
+    }, 1200);
+  }
+</script>
+</body>
+</html>
